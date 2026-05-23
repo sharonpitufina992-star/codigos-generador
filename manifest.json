@@ -1,0 +1,16 @@
+{
+  "name": "Generador de códigos",
+  "short_name": "Codigos",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "description": "Genera códigos aleatorios de 4 y 6 dígitos.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

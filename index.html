@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Codigos" />
+    <title>Generador de códigos</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Generador rápido</p>
+        <h1>Genera códigos de 4 y 6 dígitos</h1>
+        <p class="subtitle">
+          Crea códigos aleatorios para pruebas, promociones o validaciones.
+        </p>
+        <div class="install-note">
+          <strong>Para instalar en iPhone/iPad:</strong>
+          <span>abre esta página en Safari, pulsa el botón Compartir y elige “Añadir a pantalla de inicio”.</span>
+        </div>
+      </section>
+
+      <section class="card controls">
+        <div class="field-row">
+          <label>
+            <span>Cantidad</span>
+            <input
+              id="amount"
+              type="number"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              min="1"
+              max="100"
+              value="5"
+              autocomplete="off"
+            />
+          </label>
+          <label>
+            <span>Tipo</span>
+            <select id="lengthType">
+              <option value="4">4 dígitos</option>
+              <option value="6">6 dígitos</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="button-row">
+          <button id="generateBtn" type="button">Generar códigos</button>
+          <button id="copyAllBtn" type="button" class="secondary">Copiar todos</button>
+          <button id="clearBtn" type="button" class="ghost">Limpiar</button>
+        </div>
+      </section>
+
+      <section class="card results">
+        <div class="results-header">
+          <h2>Códigos generados</h2>
+          <p id="statusText">Aún no hay códigos.</p>
+        </div>
+        <div id="codesList" class="codes-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
