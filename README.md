@@ -1,4 +1,4 @@
-# Generador de códigos
+# CODIGOS OTP
 
 Aplicación web simple para generar códigos aleatorios de 4 o 6 dígitos.
 

@@ -10,65 +10,94 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Codigos" />
-    <title>Generador de códigos</title>
+    <meta name="apple-mobile-web-app-title" content="CODIGOS OTP GOBLIN" />
+    <title>CODIGOS OTP GOBLIN</title>
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icon.svg" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main class="app-shell">
+    <div class="login-screen" id="loginScreen">
+      <div class="login-card">
+        <div class="brand-logo">
+          <img src="logo.png.jpg" alt="Logo Stargazer Goblin" class="logo-img" onerror="this.style.display='none'" />
+        </div>
+        <h1>Iniciar sesión</h1>
+        <p>Ingresa tu usuario y contraseña para continuar.</p>
+        <form id="loginForm">
+          <label>
+            Usuario
+            <input id="usernameInput" type="text" autocomplete="username" required />
+          </label>
+          <label>
+            Contraseña
+            <input id="passwordInput" type="password" autocomplete="current-password" required />
+          </label>
+          <p class="login-error" id="loginError" aria-live="polite"></p>
+          <button id="loginBtn" type="submit">Entrar</button>
+        </form>
+        <div class="support-buttons">
+          <a class="support-link" href="https://t.me/stargazergoblin" target="_blank" rel="noopener noreferrer">Soporte Telegram</a>
+          <a class="support-link" href="https://wa.me/573212802341" target="_blank" rel="noopener noreferrer">Soporte WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <main class="app-shell hidden" id="appShell">
       <section class="hero">
-        <p class="eyebrow">Generador rápido</p>
-        <h1>Genera códigos de 4 y 6 dígitos</h1>
+        <div class="hero-logo">
+          <img src="logo.png.jpg" alt="Logo Stargazer Goblin" class="logo-img" onerror="this.style.display='none'" />
+        </div>
+        <p class="eyebrow">CODIGOS OTP GOBLIN</p>
+        <h1>Generador de códigos OTP de 6 dígitos</h1>
         <p class="subtitle">
-          Crea códigos aleatorios para pruebas, promociones o validaciones.
+          Envia códigos OTP para pruebas de validaciones bancarias.
         </p>
         <div class="install-note">
           <strong>Para instalar en iPhone/iPad:</strong>
           <span>abre esta página en Safari, pulsa el botón Compartir y elige “Añadir a pantalla de inicio”.</span>
+        </div>
+        <div class="button-row">
+          <a id="openPageLink" class="support-link" href="/" target="_blank" rel="noopener noreferrer">Abrir en otra página</a>
         </div>
       </section>
 
       <section class="card controls">
         <div class="field-row">
           <label>
-            <span>Cantidad</span>
+            <span id="identifierLabel">Teléfono</span>
             <input
-              id="amount"
-              type="number"
-              inputmode="numeric"
-              pattern="[0-9]*"
-              min="1"
-              max="100"
-              value="5"
-              autocomplete="off"
+              id="phoneInput"
+              type="text"
+              placeholder="+573000000000"
+              autocomplete="tel"
             />
           </label>
-          <label>
-            <span>Tipo</span>
-            <select id="lengthType">
-              <option value="4">4 dígitos</option>
-              <option value="6">6 dígitos</option>
-            </select>
-          </label>
+        </div>
+
+        <div class="bank-buttons" id="bankButtons">
+          <button class="bank-btn bancolombia selected" data-bank="Bancolombia">Bancolombia</button>
+          <button class="bank-btn nequi" data-bank="Nequi">Nequi</button>
+          <button class="bank-btn davivienda" data-bank="Davivienda">Davivienda</button>
+          <button class="bank-btn bogota" data-bank="Banco de Bogotá">Banco de Bogotá</button>
+          <button class="bank-btn bbva" data-bank="BBVA Colombia">BBVA Colombia</button>
+          <button class="bank-btn occidente" data-bank="Banco de Occidente">Banco de Occidente</button>
+          <button class="bank-btn agrario" data-bank="Banco Agrario de Colombia">Banco Agrario</button>
+          <button class="bank-btn caja" data-bank="Banco Caja Social">Banco Caja Social</button>
         </div>
 
         <div class="button-row">
-          <button id="generateBtn" type="button">Generar códigos</button>
-          <button id="copyAllBtn" type="button" class="secondary">Copiar todos</button>
-          <button id="clearBtn" type="button" class="ghost">Limpiar</button>
+          <button id="generateBtn" type="button" disabled>Generar código</button>
+        </div>
+        <p class="timer-status" id="timerStatus">Próximo código en 30 segundos.</p>
+        <p class="auto-status" id="autoStatus">Ingresa un teléfono para recibir tu código OTP.</p>
+
+        <div id="messageDisplay" class="message-box hidden">
+          <p id="lastMessage" class="last-message">Aquí aparecerá el mensaje con tu código.</p>
         </div>
       </section>
 
-      <section class="card results">
-        <div class="results-header">
-          <h2>Códigos generados</h2>
-          <p id="statusText">Aún no hay códigos.</p>
-        </div>
-        <div id="codesList" class="codes-list" aria-live="polite"></div>
-      </section>
     </main>
 
     <script src="script.js"></script>
